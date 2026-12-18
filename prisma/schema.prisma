@@ -1,0 +1,73 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model SiteSettings {
+  id             Int      @id @default(1)
+  welcomeLetter  String   @default("Welcome")
+  aboutHeadline  String   @default("Building Intelligent Systems & Cosmic Interfaces")
+  aboutBio       String   @default("AI/ML Engineer and creative developer combining deep learning, geospatial systems, and interactive 3D graphics.")
+  aboutFocus     String   @default("AI/ML • Computer Vision • 3D WebGL")
+  resumeUrl      String   @default("")
+  socialLinks    String   @default("[]") // JSON array of { label, url }
+  updatedAt      DateTime @updatedAt
+}
+
+model Project {
+  id                String   @id @default(cuid())
+  title             String
+  slug              String   @unique
+  summary           String
+  description       String
+  techStack         String   // Comma-separated tags
+  liveUrl           String   @default("")
+  githubUrl         String   @default("")
+  thumbnailUrl      String   @default("")
+  planetSlot        String   @unique // Planet_Slot_01 .. Planet_Slot_04
+  planetAccentColor String   @default("#38bdf8")
+  orbitRadius       Float    @default(6.0)
+  orbitSpeed        Float    @default(0.35)
+  displayOrder      Int      @default(0)
+  isPublished       Boolean  @default(true)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model SkillNode {
+  id           String   @id @default(cuid())
+  name         String
+  category     String
+  proficiency  String   @default("Advanced")
+  notes        String   @default("")
+  posX         Float    @default(0)
+  posY         Float    @default(0)
+  posZ         Float    @default(0)
+  connectedTo  String   @default("") // Comma-separated SkillNode IDs or names
+  createdAt    DateTime @default(now())
+}
+
+model JourneyMilestone {
+  id           String   @id @default(cuid())
+  period       String
+  title        String
+  organization String
+  description  String
+  category     String   @default("Milestone")
+  displayOrder Int      @default(0)
+  createdAt    DateTime @default(now())
+}
+
+model ContactMessage {
+  id          String   @id @default(cuid())
+  senderName  String
+  senderEmail String
+  message     String
+  isRead      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
