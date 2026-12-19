@@ -296,6 +296,9 @@ export function HudOverlays({
               tagline={ARC_SECTIONS[1].tagline}
               id="lite-projects-heading"
             />
+            <p className="mb-8 text-center font-display text-[13px] font-medium tracking-[0.01em] text-[#C8BEB0]">
+              Select any project card below to inspect architecture notes, live deployment &amp; source links.
+            </p>
             <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
               {data.projects.map((p, idx) => (
                 <article
@@ -368,20 +371,22 @@ export function HudOverlays({
             <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
               {Object.entries(groupedSkills).map(([cat, list]) => (
                 <div key={cat} className="border-t border-white/15 pt-4">
-                  <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#C8BEB0]">
+                  <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-[#C8BEB0]">
                     {cat}
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {list.map((s) => (
                       <li key={s.id} className="text-xs">
-                        <div className="flex items-center justify-between text-[#F4F3EF]">
-                          <span className="font-medium">{s.name}</span>
-                          <span className="font-mono text-[10px] text-[#8E8E98]">
+                        <div className="flex items-center justify-between gap-2 text-[#F4F3EF]">
+                          <span className="font-display text-[13px] font-semibold tracking-[0.01em]">
+                            {s.name}
+                          </span>
+                          <span className="bg-[#18181D] px-2 py-0.5 font-display text-[10px] font-semibold uppercase tracking-[0.08em] text-[#C8BEB0]">
                             {s.proficiency}
                           </span>
                         </div>
                         {s.notes && (
-                          <p className="mt-0.5 text-[11px] text-[#8E8E98]">{s.notes}</p>
+                          <p className="mt-1 text-[11px] leading-relaxed text-[#9A9AA3]">{s.notes}</p>
                         )}
                       </li>
                     ))}
@@ -729,8 +734,8 @@ export function HudOverlays({
       {/* HERO START PROMPT (0% -> 2.5%) — Unboxed Open Editorial Hint */}
       {showStartHint && (
         <div className="pointer-events-none fixed bottom-16 left-1/2 z-20 flex -translate-x-1/2 flex-col items-center gap-2.5 whitespace-nowrap md:bottom-9">
-          <span className="h-5 w-[1px] bg-gradient-to-b from-transparent to-[#C8BEB0]/80" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#D8D6D0] drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)]">
+          <span className="h-6 w-[1.5px] bg-gradient-to-b from-transparent to-[#C8BEB0]" />
+          <span className="font-display text-xs font-medium uppercase tracking-[0.22em] text-[#F4F3EF] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)] sm:text-[13px]">
             Scroll to begin observation
           </span>
         </div>
@@ -748,34 +753,53 @@ export function HudOverlays({
         </div>
       )}
 
-      {/* PROJECT UNIVERSE ACCESSIBLE PLANET INDEX (23.5% -> 42.5%) — Unboxed Floating Links */}
+      {/* PROJECT UNIVERSE ACCESSIBLE PLANET INDEX & INTERACTION GUIDE (23.5% -> 42.5%) */}
       {showProjectDock && data.projects.length > 0 && (
-        <div className="fixed bottom-16 left-1/2 z-20 flex max-w-[92vw] -translate-x-1/2 flex-col items-center gap-2.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] md:bottom-8">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/15 pt-3">
+        <div className="fixed bottom-14 left-1/2 z-20 flex w-[min(94vw,760px)] -translate-x-1/2 flex-col items-center gap-3 border border-white/15 bg-[#070709]/92 px-4 py-3 sm:px-6 sm:py-3.5 md:bottom-7">
+          <div className="flex flex-wrap items-center justify-center gap-2.5 text-center">
+            <span className="bg-[#C8BEB0] px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#070709]">
+              Projects · Interactive
+            </span>
+            <p className="font-display text-[12.5px] font-medium tracking-[0.01em] text-[#F4F3EF] sm:text-[13.5px]">
+              Click any orbiting planet in 3D or pick a project below to view live demo &amp; code
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/12 pt-2.5">
             {data.projects.map((p, idx) => (
               <button
                 key={p.id}
                 type="button"
                 onClick={() => onSelectProjectFromHud(p)}
-                className="group flex items-center gap-2 border-b border-transparent pb-0.5 text-xs text-[#C8C8D0] transition hover:border-[#F4F3EF] hover:text-[#F4F3EF] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F4F3EF]"
+                className="group flex items-center gap-1.5 border-b border-[#C8BEB0]/40 pb-0.5 font-display text-[13px] font-semibold tracking-[0.015em] text-[#F4F3EF] transition hover:border-[#F4F3EF] hover:text-[#C8BEB0] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F4F3EF]"
               >
-                <span className="font-mono text-[10px] text-[#8E8E98] group-hover:text-[#C8BEB0]">
+                <span className="font-mono text-[10px] font-normal text-[#C8BEB0] group-hover:text-[#F4F3EF]">
                   0{idx + 1}
                 </span>
-                <span className="font-medium tracking-wide">{p.title}</span>
+                <span>{p.title}</span>
+                <ArrowUpRight className="h-3 w-3 text-[#C8BEB0] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#F4F3EF]" aria-hidden="true" />
               </button>
             ))}
           </div>
-          <p className="pointer-events-none font-mono text-[10px] uppercase tracking-[0.22em] text-[#8E8E98]">
-            Click any planet orb or selector above to inspect
-          </p>
         </div>
       )}
 
-      {/* SKILL CONSTELLATION SURVEYOR READOUT (44% -> 55.5%) — Unboxed Typography */}
+      {/* SKILL CONSTELLATION INTERACTIVE GUIDE & DOMAIN LEGEND (44% -> 55.5%) */}
       {showSkillLegend && (
-        <div className="pointer-events-none fixed bottom-16 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] tracking-[0.2em] text-[#C8BEB0] drop-shadow-[0_1px_6px_rgba(0,0,0,0.95)] md:bottom-8">
-          FOV 1.2° · EPOCH J2000 · HOVER ANY STAR TO REVEAL
+        <div className="pointer-events-none fixed bottom-14 left-1/2 z-20 flex w-[min(92vw,680px)] -translate-x-1/2 flex-col items-center gap-1.5 border border-white/15 bg-[#070709]/92 px-4 py-3 text-center sm:px-6 md:bottom-7">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <span className="bg-[#C8BEB0] px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.14em] text-[#070709]">
+              Skills · Star Map
+            </span>
+            <p className="font-display text-[12.5px] font-medium tracking-[0.01em] text-[#F4F3EF] sm:text-[13.5px]">
+              Move your pointer over any star node to reveal skill level, role &amp; connections
+            </p>
+          </div>
+          {data.skills.length > 0 && (
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8BEB0]">
+              {Array.from(new Set(data.skills.map((s) => s.category))).join(" · ")} ·{" "}
+              {data.skills.length} Nodes
+            </p>
+          )}
         </div>
       )}
 

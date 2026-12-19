@@ -8,16 +8,24 @@ node_modules/
 out/
 build/
 coverage/
+.turbo/
 *.tsbuildinfo
 
 # Vercel CLI
 .vercel/
 
-# Environment secrets & local SQLite DB (never commit .env!)
+# Environment secrets & keys (never commit .env!)
 .env
-.env*.local
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local SQLite database artifacts
 prisma/dev.db
 prisma/dev.db-journal
+*.sqlite
+*.sqlite3
 
 # Logs & OS files
 npm-debug.log*

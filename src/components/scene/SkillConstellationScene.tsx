@@ -506,11 +506,11 @@ export function SkillConstellationScene({
               hubPositions[hoveredHub].pos[2] + 1.6,
             ]}
           >
-            <div className="pointer-events-none w-60 border-l border-[#C8BEB0]/80 bg-gradient-to-r from-[#050507]/90 via-[#050507]/60 to-transparent pl-3 pr-4 py-1 text-left">
-              <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C8BEB0]">
+            <div className="pointer-events-none w-64 border-l-2 border-[#C8BEB0] bg-[#070709]/95 px-3.5 py-2 text-left">
+              <div className="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-[#C8BEB0]">
                 Domain Cluster · Sector {hoveredHub}
               </div>
-              <p className="mt-1 text-[11px] leading-relaxed text-[#E4E2DC]">
+              <p className="mt-1 font-sans text-[11px] leading-relaxed text-[#E4E2DC]">
                 {skills
                   .filter((s) => matchesCategoryToHub(s.category, hoveredHub))
                   .map((s) => s.name)
@@ -613,20 +613,20 @@ export function SkillConstellationScene({
               {/* Hover-Only Minimal Specimen Readout Card (Concept 1 Layout) */}
               {isHovered && (
                 <Html distanceFactor={36} position={[1.25, -0.7, 0.2]}>
-                  <div className="pointer-events-none w-60 border-l border-[#C8BEB0]/80 bg-gradient-to-r from-[#050507]/90 via-[#050507]/60 to-transparent pl-3 pr-4 py-1 text-left">
-                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-medium text-[#F4F3EF]">
-                      <span>{skill.name}</span>
-                      <span className="text-[#52525E]">|</span>
-                      <span className="font-mono text-[10px] font-medium text-[#C8BEB0]">
+                  <div className="pointer-events-none w-64 border-l-2 border-[#C8BEB0] bg-[#070709]/95 px-3.5 py-2 text-left">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-display text-[13px] font-semibold tracking-[0.01em] text-[#F4F3EF]">
+                        {skill.name}
+                      </span>
+                      <span className="bg-[#C8BEB0] px-1.5 py-0.5 font-display text-[9px] font-bold uppercase tracking-[0.1em] text-[#070709]">
                         {skill.proficiency}
                       </span>
-                      <span className="text-[#52525E]">|</span>
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-[#9A9AA3]">
-                        {skill.category}
-                      </span>
+                    </div>
+                    <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#9A9AA3]">
+                      {skill.category}
                     </div>
                     {skill.notes && (
-                      <p className="mt-1 text-[11px] leading-snug text-[#B8B8C2]">
+                      <p className="mt-1 font-sans text-[11px] leading-snug text-[#D0D0D8]">
                         {skill.notes}
                       </p>
                     )}

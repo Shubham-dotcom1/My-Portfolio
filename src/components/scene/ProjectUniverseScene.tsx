@@ -224,14 +224,16 @@ function ExoplanetOrbitItem({
           </mesh>
           {isHovered && (
             <Html center distanceFactor={55} position={[0, 3.1, 0]}>
-              <div className="pointer-events-none whitespace-nowrap border-l border-[#C8BEB0]/80 bg-gradient-to-r from-[#050507]/88 via-[#050507]/55 to-transparent pl-3 pr-5 py-1 text-left">
-                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#9A9AA3]">
+              <div className="pointer-events-none whitespace-nowrap border-l-2 border-[#C8BEB0] bg-[#070709]/95 px-3.5 py-2 text-left">
+                <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C8BEB0]">
                   {project.planetSlot.replace(/_/g, " ")}
                 </div>
-                <div className="mt-0.5 font-serif text-base font-normal text-[#F4F3EF]">
+                <div className="mt-0.5 font-serif text-lg font-normal leading-tight text-[#F4F3EF]">
                   {project.title}
                 </div>
-                <div className="mt-0.5 font-mono text-[10px] text-[#C8BEB0]">Inspect dossier &rarr;</div>
+                <div className="mt-1.5 inline-block bg-[#F4F3EF] px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#070709]">
+                  Click Planet to Inspect &rarr;
+                </div>
               </div>
             </Html>
           )}
@@ -601,14 +603,16 @@ export function ProjectUniverseScene({
       <group ref={hoverLabelGroupRef}>
         {hoveredPrimaryRuntime?.project && (
           <Html center distanceFactor={55}>
-            <div className="pointer-events-none whitespace-nowrap border-l border-[#C8BEB0]/80 bg-gradient-to-r from-[#050507]/88 via-[#050507]/55 to-transparent pl-3 pr-5 py-1 text-left">
-              <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#9A9AA3]">
+            <div className="pointer-events-none whitespace-nowrap border-l-2 border-[#C8BEB0] bg-[#070709]/95 px-3.5 py-2 text-left">
+              <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#C8BEB0]">
                 {hoveredPrimaryRuntime.slot.replace(/_/g, " ")}
               </div>
-              <div className="mt-0.5 font-serif text-base font-normal text-[#F4F3EF]">
+              <div className="mt-0.5 font-serif text-lg font-normal leading-tight text-[#F4F3EF]">
                 {hoveredPrimaryRuntime.project.title}
               </div>
-              <div className="mt-0.5 font-mono text-[10px] text-[#C8BEB0]">Inspect dossier &rarr;</div>
+              <div className="mt-1.5 inline-block bg-[#F4F3EF] px-2 py-0.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[#070709]">
+                Click Planet to Inspect &rarr;
+              </div>
             </div>
           </Html>
         )}
