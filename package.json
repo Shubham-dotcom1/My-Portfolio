@@ -10,6 +10,10 @@
     "db:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "@prisma/client": "^6.4.1",
     "@react-three/drei": "^9.121.4",
     "@react-three/fiber": "^8.17.14",

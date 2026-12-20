@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  --font-display: "Space Grotesk";
+  --font-sans: "Plus Jakarta Sans";
+  --font-serif: "Instrument Serif";
+  --font-mono: "JetBrains Mono";
   --bg: #070709;
   --surface: #0c0c0f;
   --surface-elevated: #141418;
