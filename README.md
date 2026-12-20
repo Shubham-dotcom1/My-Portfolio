@@ -44,6 +44,7 @@ An interactive, zero-cut 3D web portfolio that guides visitors on a continuous s
 - **Database & ORM:** Prisma ORM + Supabase PostgreSQL (`DATABASE_URL` Transaction Pooler + `DIRECT_URL`)
 - **File Storage:** Dual-mode `POST /api/upload` — **Supabase Storage** in production/Vercel (`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`) with local `public/uploads/` fallback in development
 - **Auth & Security:** HMAC-SHA256 HTTP-only cookies (`src/lib/auth.ts` + Edge verification in `src/middleware.ts`), fail-closed credential checks, and `X-Robots-Tag: noindex, nofollow, noarchive` on admin routes
+- **Analytics:** Privacy-friendly **Vercel Web Analytics** (`@vercel/analytics/next` scoped strictly to `/` so admin routes remain untracked)
 
 ---
 

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import { prisma } from "@/lib/prisma";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { PortfolioExperience } from "@/components/scene/PortfolioExperience";
@@ -38,5 +39,10 @@ export default async function HomePage() {
     journey,
   };
 
-  return <PortfolioExperience data={payload} isAdmin={isAdmin} />;
+  return (
+    <>
+      <PortfolioExperience data={payload} isAdmin={isAdmin} />
+      <Analytics />
+    </>
+  );
 }
